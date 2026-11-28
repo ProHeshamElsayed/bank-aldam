@@ -234,6 +234,7 @@
       f.title.value = b.title || ''; f.text.value = b.text || ''; f.image.value = b.image || ''; f.enabled.checked = b.enabled !== false;
       f.verseText.value = s.verseText || ''; f.verseSource.value = s.verseSource || ''; f.cooldownDays.value = BB.cooldownDays();
       f.audioUrl.value = s.audioUrl || ''; f.audioEnabled.checked = s.audioEnabled !== false;
+      f.verseAutoplay.checked = s.verseAutoplay !== false; f.verseVisible.checked = s.verseVisible !== false;
     }
     const idf = $('#identityForm'); if (idf) {
       idf.siteName.value = s.siteName || ''; idf.founder.value = s.founder || ''; idf.ministry.value = s.ministry || '';
@@ -291,6 +292,13 @@
   function initEvents() {
     bindUpload('bannerUpload', 'banners', $('#bannerForm')?.elements.image);
     bindUpload('audioUpload', 'audio', $('#bannerForm')?.elements.audioUrl);
+    $('#testVerse')?.addEventListener('click', () => {
+      const state = $('#testVerseState');
+      state.textContent = 'جارٍ التشغيل...';
+      const f = $('#bannerForm');
+      if (f) { BB.settings.verseText = f.verseText.value; BB.settings.verseSource = f.verseSource.value; BB.settings.audioUrl = f.audioUrl.value; }
+      BB.playVerse(true).then(ok => { state.textContent = ok ? 'تم التشغيل ✅' : 'الصوت مكتوم أو المتصفح يمنع التشغيل التلقائي'; });
+    });
     bindUpload('popupUpload', 'banners', $('#popupForm')?.elements.image);
     $$('[data-report]').forEach(b => b.onclick = () => generateReport(b.dataset.report));
     $('#printReport').onclick = () => window.print();
@@ -337,8 +345,9 @@
         banner: { title: f.title.value, text: f.text.value, image: f.image.value, enabled: f.enabled.checked },
         verseText: f.verseText.value, verseSource: f.verseSource.value,
         cooldownDays: Math.max(1, Number(f.cooldownDays.value) || 180),
-        audioUrl: f.audioUrl.value, audioEnabled: f.audioEnabled.checked
-      }).then(() => { log('تعديل البنر والنصوص'); BB.toast('تم حفظ البنر ✅', 'ok'); loadAll(); });
+        audioUrl: f.audioUrl.value, audioEnabled: f.audioEnabled.checked,
+        verseAutoplay: f.verseAutoplay.checked, verseVisible: f.verseVisible.checked
+      }).then(() => { log('تعديل البنر والنصوص والآية'); BB.toast('تم حفظ البنر والآية ✅', 'ok'); loadAll(); });
     };
     $('#identityForm').onsubmit = e => {
       e.preventDefault(); const f = e.target;
