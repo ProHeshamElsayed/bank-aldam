@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="ar" dir="rtl" class="dark">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>لوحة التحكم | بنك دم الدقهلية</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.rtl.min.css" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+<link href="css/style.css" rel="stylesheet">
+<link rel="manifest" href="manifest.json"><meta name="theme-color" content="#ff1f35"></head>
+<body>
+<div id="adminGate" style="display:none;min-height:100vh;display:none;place-items:center">
+  <div class="bb-card" style="width:min(420px,92%)"><h4 class="bb-title">لوحة التحكم</h4><p class="bb-subtitle">هذه المنطقة مخصصة للإدارة فقط. سجّل الدخول بحساب مسؤول.</p>
+  <button class="bb-btn block" onclick="BB.openModal('loginModal')"><i class="fa-solid fa-right-to-bracket"></i> تسجيل الدخول</button>
+  <a href="index.html" class="bb-btn ghost block mt-2">العودة للموقع</a></div>
+</div>
+
+<div class="dash" id="dashApp">
+  <aside class="dash-side">
+    <div class="dash-brand"><span class="bb-logo-mark"><i class="fa-solid fa-droplet"></i></span><div><b>لوحة التحكم</b><small>بنك دم الدقهلية</small></div></div>
+    <div class="dash-nav">
+      <a data-panel="overview" class="active"><i class="fa-solid fa-gauge-high"></i> لوحة التحكم والمعاينة</a>
+      <a data-panel="donors"><i class="fa-solid fa-users"></i> قاعدة بيانات المتبرعين</a>
+      <a data-panel="recipients"><i class="fa-solid fa-bed-pulse"></i> طالبو نقل الدم</a>
+      <a data-panel="requests"><i class="fa-solid fa-file-circle-plus"></i> طلبات الدم</a>
+      <a data-panel="donations"><i class="fa-solid fa-droplet"></i> التبرعات ومدة الحظر</a>
+      <a data-panel="messages"><i class="fa-solid fa-envelope"></i> الرسائل</a>
+      <a data-panel="notifications"><i class="fa-solid fa-bell"></i> الإشعارات للمتبرعين</a>
+      <a data-panel="banner"><i class="fa-solid fa-image"></i> التحكم بالبنر والنصوص</a>
+      <a data-panel="popup"><i class="fa-solid fa-window-maximize"></i> النوافذ المنبثقة</a>
+      <a data-panel="branches"><i class="fa-solid fa-hospital"></i> الفروع والمخزون</a>
+      <a data-panel="reports"><i class="fa-solid fa-chart-column"></i> التقارير</a>
+      <a data-panel="security"><i class="fa-solid fa-shield-halved"></i> الأمان</a>
+      <a data-panel="backup"><i class="fa-solid fa-file-arrow-down"></i> النسخ الاحتياطي</a>
+      <a data-panel="sync"><i class="fa-solid fa-cloud-arrow-up"></i> المزامنة السحابية</a>
+      <a href="index.html" target="_blank"><i class="fa-solid fa-eye"></i> معاينة الموقع</a>
+      <a id="dashLogout"><i class="fa-solid fa-right-from-bracket"></i> تسجيل الخروج</a>
+    </div>
+  </aside>
+
+  <main class="dash-main">
+    <div class="dash-head">
+      <div><h4 id="panelTitle">لوحة التحكم والمعاينة</h4><small>مرحبًا بك - تحكّم بكل عناصر الموقع من مكان واحد</small></div>
+      <div class="d-flex gap-2 flex-wrap"><span class="pill" id="dbMode">—</span><span class="pill ok" id="syncState">متصل</span></div>
+    </div>
+
+    <!-- overview -->
+    <section class="dash-panel active" data-panel="overview">
+      <div class="bb-grid grid-4 mb-4">
+        <div class="stat-card"><i class="fa-solid fa-users"></i><b id="sDonors">0</b><small>متبرعون مسجلون</small></div>
+        <div class="stat-card"><i class="fa-solid fa-bed-pulse"></i><b id="sRequests">0</b><small>طلبات نقل الدم</small></div>
+        <div class="stat-card"><i class="fa-solid fa-droplet"></i><b id="sDonations">0</b><small>تبرعات مسجلة</small></div>
+        <div class="stat-card"><i class="fa-solid fa-hospital"></i><b id="sBranches">0</b><small>فروع نشطة</small></div>
+      </div>
+      <div class="bb-grid grid-2">
+        <div class="bb-card"><h6 class="text-danger mb-3"><i class="fa-solid fa-clock-rotate-left"></i> أحدث الطلبات</h6><div id="overviewRequests"></div></div>
+        <div class="bb-card"><h6 class="text-danger mb-3"><i class="fa-solid fa-bolt"></i> إجراءات سريعة</h6>
+          <div class="d-flex gap-2 flex-wrap">
+            <button class="bb-btn sm" data-goto="banner">تعديل البنر</button>
+            <button class="bb-btn sm ghost" data-goto="branches">تحديث المخزون</button>
+            <button class="bb-btn sm ghost" data-goto="notifications">إرسال إشعار</button>
+            <button class="bb-btn sm ghost" data-goto="backup">نسخ احتياطي</button>
+            <a href="index.html" target="_blank" class="bb-btn sm ghost">معاينة الموقع <i class="fa-solid fa-arrow-up-left-from-square"></i></a>
+          </div>
+          <hr style="border-color:var(--bb-border)">
+          <p style="font-size:13px;color:var(--bb-muted);line-height:2;margin:0">
+            <i class="fa-solid fa-circle-info text-danger"></i> قاعدة البيانات تطبّق قاعدة وزارة الصحة: لا يحق للمتبرع التبرع إلا بعد مرور <b id="cooldownLabel">180</b> يومًا من آخر تبرع. تُفرَض القاعدة في قواعد Firestore وعند التسجيل.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- donors -->
+    <section class="dash-panel" data-panel="donors">
+      <div class="dash-toolbar"><input class="control" id="donorSearch" placeholder="بحث بالاسم / الهاتف / الفصيلة">
+        <select class="control" id="donorType"><option value="">كل الفصائل</option><option>A+</option><option>A-</option><option>B+</option><option>B-</option><option>AB+</option><option>AB-</option><option>O+</option><option>O-</option></select>
+        <button class="bb-btn sm ghost" id="exportDonors"><i class="fa-solid fa-file-csv"></i> تصدير CSV</button></div>
+      <div class="table-wrap"><table class="bb-table"><thead><tr><th>الاسم</th><th>الفصيلة</th><th>الهاتف</th><th>المدينة</th><th>آخر تبرع</th><th>التالي المسموح</th><th>الحالة</th><th>إجراءات</th></tr></thead><tbody id="donorRows"></tbody></table></div>
+    </section>
+
+    <!-- recipients -->
+    <section class="dash-panel" data-panel="recipients">
+      <div class="bb-card mb-3" style="font-size:13px;color:var(--bb-muted)">قاعدة بيانات طالبي نقل الدم مستخرجة من الطلبات المسجّلة، مع بيانات التواصل وحالة الطلب.</div>
+      <div class="table-wrap"><table class="bb-table"><thead><tr><th>المريض</th><th>الفصيلة</th><th>المستشفى</th><th>المتواصل</th><th>الهاتف</th><th>التاريخ</th><th>الحالة</th></tr></thead><tbody id="recipientRows"></tbody></table></div>
+    </section>
+
+    <!-- requests -->
+    <section class="dash-panel" data-panel="requests">
+      <div class="dash-toolbar"><select class="control" id="requestFilter"><option value="">كل الحالات</option><option value="pending">قيد المراجعة</option><option value="approved">معتمد</option><option value="rejected">مرفوض</option><option value="fulfilled">تم التنفيذ</option></select>
+      <button class="bb-btn sm ghost" id="refreshRequests"><i class="fa-solid fa-rotate"></i> تحديث</button></div>
+      <div class="table-wrap"><table class="bb-table"><thead><tr><th>المريض</th><th>الفصيلة</th><th>الوحدات</th><th>المستشفى</th><th>الهاتف</th><th>التاريخ</th><th>الحالة</th><th>إجراءات</th></tr></thead><tbody id="requestRows"></tbody></table></div>
+    </section>
+
+    <!-- donations -->
+    <section class="dash-panel" data-panel="donations">
+      <div class="bb-grid grid-2">
+        <div class="bb-card"><h6 class="text-danger mb-3"><i class="fa-solid fa-plus"></i> تسجيل تبرع جديد</h6>
+          <form id="donationForm">
+            <div class="field"><label>المتبرع</label><select class="control" name="donorId" id="donationDonor" required></select></div>
+            <div class="field"><label>الفرع</label><select class="control" name="branchId" id="donationBranch" required></select></div>
+            <div class="bb-grid grid-2"><div class="field"><label>تاريخ التبرع</label><input class="control" type="date" name="date" required></div>
+            <div class="field"><label>الوحدات</label><input class="control" type="number" name="units" min="1" max="5" value="1" required></div></div>
+            <div class="cooldown-note" id="donationCheck"></div>
+            <button class="bb-btn block" type="submit">تسجيل التبرع</button>
+          </form>
+        </div>
+        <div class="bb-card"><h6 class="text-danger mb-3"><i class="fa-solid fa-list"></i> آخر التبرعات</h6><div id="donationList"></div></div>
+      </div>
+    </section>
+
+    <!-- messages -->
+    <section class="dash-panel" data-panel="messages">
+      <div class="table-wrap"><table class="bb-table"><thead><tr><th>المرسل</th><th>البريد</th><th>الموضوع</th><th>الرسالة</th><th>التاريخ</th><th>إجراء</th></tr></thead><tbody id="messageRows"></tbody></table></div>
+    </section>
+
+    <!-- notifications -->
+    <section class="dash-panel" data-panel="notifications">
+      <div class="bb-grid grid-2">
+        <div class="bb-card"><h6 class="text-danger mb-3"><i class="fa-solid fa-paper-plane"></i> إرسال إشعار للمتبرعين</h6>
+          <form id="notifyForm">
+            <div class="field"><label>عنوان الإشعار</label><input class="control" name="title" required></div>
+            <div class="field"><label>النص</label><textarea class="control" name="body" required></textarea></div>
+            <div class="bb-grid grid-2"><div class="field"><label>الفصيلة المستهدفة</label><select class="control" name="bloodType"><option value="">الكل</option><option>A+</option><option>A-</option><option>B+</option><option>B-</option><option>AB+</option><option>AB-</option><option>O+</option><option>O-</option></select></div>
+            <div class="field"><label>المدينة</label><input class="control" name="city" placeholder="الكل"></div></div>
+            <button class="bb-btn block">حفظ الإشعار</button>
+          </form>
+        </div>
+        <div class="bb-card"><h6 class="text-danger mb-3"><i class="fa-solid fa-bell"></i> الإشعارات السابقة</h6><div id="notifyList"></div></div>
+      </div>
+    </section>
+
+    <!-- banner -->
+    <section class="dash-panel" data-panel="banner">
+      <div class="bb-grid grid-2">
+        <form class="bb-card" id="bannerForm">
+          <h6 class="text-danger mb-3"><i class="fa-solid fa-image"></i> البنر والنصوص</h6>
+          <div class="field"><label>عنوان البنر</label><input class="control" name="title"></div>
+          <div class="field"><label>نص البنر</label><textarea class="control" name="text"></textarea></div>
+          <div class="field"><label>رابط صورة البنر (اختياري)</label><input class="control" name="image" placeholder="https://... أو assets/banner.jpg"></div>
+          <div class="field"><label>أو ارفع صورة البنر</label><input class="control" type="file" id="bannerUpload" accept="image/*"></div>
+          <div class="field"><label class="checkline"><input type="checkbox" name="enabled"> إظهار البنر</label></div>
+          <div class="field"><label>نص الآية</label><input class="control" name="verseText"></div>
+          <div class="bb-grid grid-2"><div class="field"><label>مصدر الآية</label><input class="control" name="verseSource"></div>
+          <div class="field"><label>الأيام بين التبرعين</label><input class="control" type="number" name="cooldownDays" min="1" max="365"></div></div>
+          <div class="field"><label>رابط الملف الصوتي للآية</label><input class="control" name="audioUrl" placeholder="assets/verse.mp3"></div>
+          <div class="field"><label>أو ارفع ملف التلاوة</label><input class="control" type="file" id="audioUpload" accept="audio/*"></div>
+          <div class="field"><label class="checkline"><input type="checkbox" name="audioEnabled"> تفعيل تشغيل الصوت عند فتح الموقع</label></div>
+          <button class="bb-btn block">حفظ البنر</button>
+        </form>
+        <div>
+          <form class="bb-card mb-3" id="identityForm">
+            <h6 class="text-danger mb-3"><i class="fa-solid fa-building-columns"></i> بيانات المؤسس والوزارة والتواصل</h6>
+            <div class="field"><label>اسم الموقع</label><input class="control" name="siteName"></div>
+            <div class="field"><label>مؤسس التطبيق</label><input class="control" name="founder"></div>
+            <div class="field"><label>الإشراف</label><input class="control" name="ministry"></div>
+            <div class="bb-grid grid-2"><div class="field"><label>الهاتف</label><input class="control" name="phone"></div><div class="field"><label>البريد</label><input class="control" name="email"></div></div>
+            <div class="field"><label>العنوان</label><input class="control" name="address"></div>
+            <button class="bb-btn block">حفظ البيانات</button>
+          </form>
+          <div class="bb-card"><h6 class="text-danger mb-3"><i class="fa-solid fa-palette"></i> الثيم</h6>
+            <p style="font-size:13px;color:var(--bb-muted)">الأحمر والأسود مع تأثير النيون، مع زر تبديل الوضع الليلي/النهاري المتاح للزوار.</p>
+            <button class="bb-btn sm ghost" id="previewSite">معاينة التغييرات <i class="fa-solid fa-arrow-up-left-from-square"></i></button></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- popup -->
+    <section class="dash-panel" data-panel="popup">
+      <div class="bb-grid grid-2">
+        <form class="bb-card" id="popupForm">
+          <h6 class="text-danger mb-3"><i class="fa-solid fa-window-maximize"></i> إعداد النافذة المنبثقة</h6>
+          <div class="field"><label class="checkline"><input type="checkbox" name="enabled"> تفعيل النافذة المنبثقة</label></div>
+          <div class="field"><label>العنوان</label><input class="control" name="title"></div>
+          <div class="field"><label>النص</label><textarea class="control" name="body"></textarea></div>
+          <div class="field"><label>رابط الصورة</label><input class="control" name="image"></div>
+          <div class="field"><label>أو ارفع صورة للنافذة</label><input class="control" type="file" id="popupUpload" accept="image/*"></div>
+          <div class="bb-grid grid-2"><div class="field"><label>نص الزر</label><input class="control" name="cta"></div><div class="field"><label>رابط الزر</label><input class="control" name="link"></div></div>
+          <button class="bb-btn block">حفظ الإعدادات</button>
+        </form>
+        <div class="bb-card"><h6 class="text-danger mb-3">معاينة</h6><div id="popupPreview" class="text-center" style="padding:30px;border:1px dashed var(--bb-border);border-radius:14px">
+          <i class="fa-solid fa-window-maximize fa-3x text-danger"></i><p class="mt-3" style="color:var(--bb-muted)">ستظهر المعاينة بعد الحفظ.</p></div></div>
+      </div>
+    </section>
+
+    <!-- branches -->
+    <section class="dash-panel" data-panel="branches">
+      <div class="bb-grid grid-2 mb-3">
+        <form class="bb-card" id="branchForm">
+          <h6 class="text-danger mb-3"><i class="fa-solid fa-plus"></i> إضافة فرع</h6>
+          <div class="field"><label>اسم الفرع</label><input class="control" name="name" required></div>
+          <div class="bb-grid grid-2"><div class="field"><label>المدينة</label><input class="control" name="city" required></div><div class="field"><label>الهاتف</label><input class="control" name="phone"></div></div>
+          <div class="field"><label>العنوان</label><input class="control" name="address"></div>
+          <div class="field"><label>مواعيد العمل</label><input class="control" name="hours"></div>
+          <button class="bb-btn block">إضافة الفرع</button>
+        </form>
+        <div class="bb-card"><h6 class="text-danger mb-3"><i class="fa-solid fa-circle-info"></i> ملاحظة</h6><p style="font-size:13px;color:var(--bb-muted);line-height:2">تعديل أرقام المخزون في الجدول أدناه يُحدّث ما يراه الزائر فورًا في صفحتي الفروع والرئيسية. يمكنك تفعيل الفرع أو إيقافه من الجدول.</p></div>
+      </div>
+      <div class="table-wrap"><table class="bb-table"><thead><tr><th>الفرع</th><th>المدينة</th><th>تفعيل</th><th>المخزون (8 فصائل)</th><th>حفظ</th><th>حذف</th></tr></thead><tbody id="branchRows"></tbody></table></div>
+    </section>
+
+    <!-- reports -->
+    <section class="dash-panel" data-panel="reports">
+      <div class="dash-toolbar">
+        <button class="bb-btn sm" data-report="donors">تقرير المتبرعين</button>
+        <button class="bb-btn sm ghost" data-report="requests">تقرير الطلبات</button>
+        <button class="bb-btn sm ghost" data-report="inventory">تقرير المخزون</button>
+        <button class="bb-btn sm ghost" id="printReport"><i class="fa-solid fa-print"></i> طباعة</button>
+        <button class="bb-btn sm ghost" id="csvReport"><i class="fa-solid fa-file-csv"></i> CSV</button>
+      </div>
+      <div class="table-wrap"><div id="reportBox" class="empty">اختر نوع التقرير لعرضه.</div></div>
+    </section>
+
+    <!-- security -->
+    <section class="dash-panel" data-panel="security">
+      <div class="bb-grid grid-2">
+        <div class="bb-card"><h6 class="text-danger mb-3"><i class="fa-solid fa-user-shield"></i> صلاحيات الإدارة</h6>
+          <p style="font-size:13px;color:var(--bb-muted);line-height:2">يمنح الدور عبر <b>custom claims</b> في Firebase Auth (admin: true). استخدم السكربت <code>tools/set-admin.js</code> لمنح صلاحية إدارة لبريد مسجّل.</p>
+          <div class="field"><label>بريد إداري جديد</label><input class="control" id="adminEmail" placeholder="admin@example.com"></div>
+          <button class="bb-btn block" id="grantAdmin">منح صلاحية إدارة (عبر السكربت)</button>
+          <p class="hint" id="grantHint"></p>
+        </div>
+        <div class="bb-card"><h6 class="text-danger mb-3"><i class="fa-solid fa-shield"></i> إعدادات الحماية</h6>
+          <div class="field"><label class="checkline"><input type="checkbox" id="maintenanceMode"> وضع الصيانة (إظهار تنبيه للزوار)</label></div>
+          <div class="field"><label>سجل العمليات</label><div id="auditList" style="max-height:260px;overflow:auto;font-size:12px;color:var(--bb-muted)"></div></div>
+          <button class="bb-btn sm ghost" id="clearAudit">مسح السجل</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- backup -->
+    <section class="dash-panel" data-panel="backup">
+      <div class="bb-card">
+        <h6 class="text-danger mb-3"><i class="fa-solid fa-file-arrow-down"></i> النسخ الاحتياطي</h6>
+        <p style="font-size:13px;color:var(--bb-muted);line-height:2">يُنشئ ملف JSON يحتوي على كل المجموعات (المتبرعون، الطلبات، التبرعات، الرسائل، الإشعارات، الفروع، الإعدادات). احتفظ بالملف في مكان آمن.</p>
+        <div class="d-flex gap-2 flex-wrap">
+          <button class="bb-btn" id="backupDownload"><i class="fa-solid fa-download"></i> إنشاء وتنزيل نسخة</button>
+          <label class="bb-btn ghost mb-0"><i class="fa-solid fa-upload"></i> استيراد نسخة <input type="file" id="backupFile" accept="application/json" hidden></label>
+        </div>
+        <p class="hint mt-3" id="backupStatus">آخر نسخة: —</p>
+      </div>
+    </section>
+
+    <!-- sync -->
+    <section class="dash-panel" data-panel="sync">
+      <div class="bb-grid grid-2">
+        <div class="bb-card"><h6 class="text-danger mb-3"><i class="fa-solid fa-cloud-arrow-up"></i> المزامنة السحابية</h6>
+          <p style="font-size:13px;color:var(--bb-muted);line-height:2">في وضع Firebase تُزامَن كل التعديلات تلقائيًا مع Cloud Firestore. في وضع المعاينة المحلية تُحفظ البيانات في متصفحك فقط.</p>
+          <div class="d-flex gap-2 flex-wrap mt-3"><button class="bb-btn sm" id="syncNow"><i class="fa-solid fa-rotate"></i> مزامنة الآن</button><button class="bb-btn sm ghost" id="openFirebase">فتح وحدة التحكم</button></div>
+          <p class="hint mt-3" id="syncInfo">—</p>
+        </div>
+        <div class="bb-card"><h6 class="text-danger mb-3"><i class="fa-solid fa-database"></i> حالة المجموعات</h6><div id="syncCollections"></div></div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<div class="bb-modal" id="recordModal"><div class="bb-modal-box wide"><button class="bb-modal-close" data-close-modal="recordModal"><i class="fa-solid fa-xmark"></i></button><h5 id="recordTitle">تفاصيل</h5><pre id="recordBody" dir="ltr" style="text-align:left;background:var(--bb-bg-2);padding:16px;border-radius:10px;max-height:60vh;overflow:auto;font-size:12px"></pre></div></div>
+<div class="bb-modal" id="loginModal"><div class="bb-modal-box"><button class="bb-modal-close" data-close-modal="loginModal"><i class="fa-solid fa-xmark"></i></button><h5 class="mb-3">دخول الإدارة</h5>
+  <form id="loginForm"><div class="field"><label>البريد</label><input class="control" type="email" name="email" required></div><div class="field"><label>كلمة المرور</label><input class="control" type="password" name="password" required minlength="6"></div><button class="bb-btn block">دخول</button></form>
+  <p class="mt-3" style="font-size:12px;color:var(--bb-muted)">يجب أن يكون الحساب ممنوحًا صلاحية admin عبر Firebase Custom Claims.</p>
+</div></div>
+<div class="bb-modal" id="popupModal" style="display:none"></div>
+
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-storage-compat.js"></script>
+<script src="js/config.js"></script><script src="js/core.js"></script><script src="js/dashboard.js"></script>
+</body></html>

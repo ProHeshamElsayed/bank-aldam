@@ -1,0 +1,20 @@
+{
+  "name": "dakahliya-blood-bank",
+  "version": "1.0.0",
+  "private": true,
+  "description": "بنك الدم بمحافظة الدقهلية - تطبيق ويب وموبايل مع Firebase",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js",
+    "set-admin": "node tools/set-admin.js",
+    "seed": "node tools/seed.js",
+    "deploy": "firebase deploy"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
+    "express": "^4.21.2",
+    "firebase-admin": "^12.7.0"
+  },
+  "engines": { "node": ">=18" }
+}

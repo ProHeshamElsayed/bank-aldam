@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="ar" dir="rtl" class="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>بنك الدم - محافظة الدقهلية</title>
+<meta name="description" content="بنك دم محافظة الدقهلية - تسجيل متبرعين، طلبات نقل دم، الفروع وفصائل الدم المتاحة. مؤسس التطبيق: هشام السيد.">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.rtl.min.css" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+<link href="css/style.css" rel="stylesheet">
+<link rel="manifest" href="manifest.json"><meta name="theme-color" content="#ff1f35"></head>
+<body>
+
+<div class="bb-topbar">
+  <div class="bb-container">
+    <span><i class="fa-solid fa-landmark"></i> <span data-ministry>تحت إدارة وإشراف وزارة الصحة (لحين الموافقة والتصريح بالتطبيق)</span></span>
+    <span><i class="fa-solid fa-user-tie"></i> مؤسس التطبيق / <b data-founder>هشام السيد</b></span>
+  </div>
+</div>
+
+<nav class="bb-nav">
+  <div class="bb-container">
+    <a class="bb-logo" href="index.html">
+      <span class="bb-logo-mark"><i class="fa-solid fa-droplet"></i></span>
+      <span>بنك دم الدقهلية<small>Blood Bank of Dakahlia</small></span>
+    </a>
+    <div class="bb-menu">
+      <a href="index.html" class="active"><i class="fa-solid fa-house"></i> الرئيسية</a>
+      <a href="donor.html"><i class="fa-solid fa-hand-holding-droplet"></i> تسجيل متبرع</a>
+      <a href="recipient.html"><i class="fa-solid fa-bed-pulse"></i> طلب نقل دم</a>
+      <a href="volunteer.html"><i class="fa-solid fa-hands-holding"></i> تطوع</a>
+      <a href="branches.html"><i class="fa-solid fa-hospital"></i> الفروع والفصائل</a>
+      <a href="#faq"><i class="fa-solid fa-circle-question"></i> أسئلة شائعة</a>
+      <a href="#contact"><i class="fa-solid fa-envelope"></i> تواصل معنا</a>
+    </div>
+    <div class="bb-nav-actions">
+          <button class="icon-btn" data-theme-toggle title="الوضع الليلي / النهاري"><i class="fa-solid fa-moon" data-theme-icon></i></button>
+      <button class="bb-btn sm" data-auth-btn><i class="fa-regular fa-circle-user"></i> تسجيل الدخول</button>
+      <button class="icon-btn menu-toggle"><i class="fa-solid fa-bars"></i></button>
+    </div>
+  </div>
+</nav>
+
+<!-- ============ البنر ============ -->
+<header class="bb-hero" data-banner-block>
+  <div class="bb-container bb-hero-inner">
+    <div>
+      <span class="bb-badge"><i class="fa-solid fa-droplet"></i> مشروع وطني لإنقاذ الأرواح</span>
+      <h1 data-banner-title>أعطِ الحياة.. تبرّع بالدم</h1>
+      <p class="lead" data-banner-text>كل كيس دم قد يكون الفرق بين حياةٍ جديدة وفقدانها. سجّل كمتبرع أو اطلب دمًا الآن.</p>
+      <div class="bb-cta">
+        <a href="donor.html" class="bb-btn"><i class="fa-solid fa-hand-holding-droplet"></i> سجّل كمتبرع</a>
+        <a href="recipient.html" class="bb-btn ghost"><i class="fa-solid fa-bed-pulse"></i> اطلب نقل دم</a>
+        <a href="branches.html" class="bb-btn ghost"><i class="fa-solid fa-magnifying-glass"></i> ابحث عن فصيلة دم</a>
+      </div>
+      <div class="bb-stats">
+        <div class="bb-stat"><b id="statDonors">—</b><small>متبرع مسجّل</small></div>
+        <div class="bb-stat"><b id="statRequests">—</b><small>طلبات دم</small></div>
+        <div class="bb-stat"><b id="statBranches">—</b><small>فرع متاح</small></div>
+        <div class="bb-stat"><b>180</b><small>يومًا بين التبرعين</small></div>
+      </div>
+    </div>
+    <div class="bb-verse">
+      <div class="quran" data-verse-text>وَمَنْ أَحْيَاهَا فَكَأَنَّمَا أَحْيَا النَّاسَ جَمِيعًا</div>
+      <div class="source" data-verse-source>سورة المائدة - الآية 30</div>
+      <p class="hint mt-3 text-center">استمع للآية من أيقونة الصوت العائمة أسفل الشاشة</p>
+    </div>
+  </div>
+</header>
+
+<!-- ============ الوصول السريع (10 عناصر) ============ -->
+<section class="bb-section">
+  <div class="bb-container">
+    <div class="text-center mb-5">
+      <span class="bb-kicker">ابدأ من هنا</span>
+      <h2 class="bb-title">كل ما تحتاجه في مكان واحد <span class="red">❤</span></h2>
+      <p class="bb-subtitle mx-auto">اختر ما تريد: سجّل تبرعك، تطوّع، أو ابحث عن فصيلة الدم المتاحة أقرب إليك.</p>
+    </div>
+    <div class="bb-grid grid-5">
+      <a href="donor.html" class="quick-item"><span class="ico"><i class="fa-solid fa-hand-holding-droplet"></i></span><b>تسجيل متبرع</b><small>انضم لقائمة المتبرعين</small></a>
+      <a href="volunteer.html" class="quick-item"><span class="ico"><i class="fa-solid fa-hands-holding"></i></span><b>تسجيل متطوع</b><small>شارك في الحملات والمساعدة</small></a>
+      <a href="recipient.html" class="quick-item"><span class="ico"><i class="fa-solid fa-bed-pulse"></i></span><b>تسجيل حالة دورية</b><small>طلب دم دوري أو حالة مزمنة</small></a>
+      <a href="#benefits" class="quick-item"><span class="ico"><i class="fa-solid fa-heart-pulse"></i></span><b>فوائد التبرع</b><small>لصحتك وللمجتمع</small></a>
+      <a href="#faq" class="quick-item"><span class="ico"><i class="fa-solid fa-circle-question"></i></span><b>أسئلة حول التبرع</b><small>إجابات على تساؤلاتك</small></a>
+      <a href="#why" class="quick-item"><span class="ico"><i class="fa-solid fa-star"></i></span><b>لماذا أتبرع؟</b><small>قصة كل كيس دم</small></a>
+      <a href="#conditions" class="quick-item"><span class="ico"><i class="fa-solid fa-circle-check"></i></span><b>شروط التبرع</b><small>الشروط المعلنة رسميًا</small></a>
+      <a href="#blockers" class="quick-item"><span class="ico"><i class="fa-solid fa-circle-exclamation"></i></span><b>موانع التبرع</b><small>حالات يُفضّل تأجيلها</small></a>
+      <a href="#contact" class="quick-item"><span class="ico"><i class="fa-solid fa-share-nodes"></i></span><b>شارك معنا الآن</b><small>انشر رسالة الأمل</small></a>
+      <a href="branches.html" class="quick-item"><span class="ico"><i class="fa-solid fa-hospital"></i></span><b>الفروع</b><small>الفصائل المتاحة بكل فرع</small></a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ البحث عن فصيلة ============ -->
+<section class="bb-section-sm" style="background:var(--bb-bg-2);border-block:1px solid var(--bb-border)">
+  <div class="bb-container">
+    <div class="d-flex justify-content-between align-items-end gap-3 flex-wrap mb-4">
+      <div><span class="bb-kicker">خدمة البحث السريع</span><h3 class="bb-title mt-2 mb-1">ابحث عن <span class="red">فصيلة دمك</span></h3></div>
+      <a href="branches.html" class="bb-btn sm ghost">عرض كل الفروع <i class="fa-solid fa-arrow-left"></i></a>
+    </div>
+    <div class="blood-grid" id="homeBloodTypes"></div>
+    <div id="homeBranchResults" class="bb-card mt-4" style="display:none"></div>
+  </div>
+</section>
+
+<!-- ============ فوائد التبرع ============ -->
+<section class="bb-section" id="benefits">
+  <div class="bb-container">
+    <div class="text-center mb-5"><span class="bb-kicker">فوائد التبرع</span><h2 class="bb-title mt-2">تبرّع.. واكسب <span class="red">صحةً وأجرًا</span></h2></div>
+    <div class="bb-grid grid-3">
+      <div class="bb-card"><i class="fa-solid fa-heart-pulse fa-2x text-danger mb-3"></i><h6>إنقاذ الأرواح</h6><p class="bb-subtitle">قد ينقذ التبرع الواحد حتى ثلاثة مرضى يوميًا في مستشفيات الدقهلية.</p></div>
+      <div class="bb-card"><i class="fa-solid fa-droplet fa-2x text-danger mb-3"></i><h6>تجديد الدم</h6><p class="bb-subtitle">يساعد التبرع المنتظم على تجديد خلايا الدم وتنشيط الدورة الدموية.</p></div>
+      <div class="bb-card"><i class="fa-solid fa-shield-heart fa-2x text-danger mb-3"></i><h6>فحص صحي مجاني</h6><p class="bb-subtitle">يخضع المتبرع لفحص طبي وفحوصات أساسية قبل التبرع بشكل دوري.</p></div>
+      <div class="bb-card"><i class="fa-solid fa-user-group fa-2x text-danger mb-3"></i><h6>خدمة المجتمع</h6><p class="bb-subtitle">تنمّي روح التكافل بين أهالي المحافظة وتدعم المستشفيات الحكومية.</p></div>
+      <div class="bb-card"><i class="fa-solid fa-gauge-high fa-2x text-danger mb-3"></i><h6>تقليل مخاطر الحديد</h6><p class="bb-subtitle">يساعد على تنظيم مستوى الحديد في الجسم لدى البالغين الأصحاء.</p></div>
+      <div class="bb-card"><i class="fa-solid fa-award fa-2x text-danger mb-3"></i><h6>قدوة لأسرتك</h6><p class="bb-subtitle">تغرس قيمة العطاء في أفراد أسرتك وتشارك في حملات التوعية.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ لماذا أتبرع ============ -->
+<section class="bb-section" id="why" style="background:var(--bb-bg-2);border-block:1px solid var(--bb-border)">
+  <div class="bb-container">
+    <div class="text-center mb-5"><span class="bb-kicker">لماذا أتبرع؟</span><h2 class="bb-title mt-2">لأن <span class="red">دمك هو الأمل</span></h2></div>
+    <div class="bb-grid grid-2 align-items-center">
+      <div class="bb-card">
+        <p class="bb-subtitle" style="font-size:16px">مريضٌ في العناية المركزة، وآخر ينتظر عملية جراحية، وثالث يعالَج من فقر الدم.. كلهم ينتظرون متبرعًا. لا يمكن تصنيع الدم في المختبر، والمصدر الوحيد هو متبرعون مثلنا.</p>
+        <p class="bb-subtitle">تبرّعك يعني أن يبقى أبٌ مع أسرته، أو طفلٌ مع أمه. دقيقتان من وقتك قد تمنحان شخصًا آخر عمرًا جديدًا.</p>
+        <a href="donor.html" class="bb-btn mt-2"><i class="fa-solid fa-hand-holding-droplet"></i> كن أنت المتبرع</a>
+      </div>
+      <div class="timeline">
+        <div class="step"><h6>التسجيل</h6><p>تسجّل بياناتك مرة واحدة عبر الموقع.</p></div>
+        <div class="step"><h6>التواصل</h6><p>نتصل بك عند الحاجة إلى فصيلتك القريبة منك.</p></div>
+        <div class="step"><h6>الفحص</h6><p>فحص طبي سريع للتأكد من صلاحيتك للتبرع.</p></div>
+        <div class="step"><h6>التبرع</h6><p>تبرع آمن تحت إشراف الطاقم الطبي بالفرع.</p></div>
+        <div class="step"><h6>المتابعة</h6><p>تُسجّل بيانات تبرعك ويُحتسب موعد التبرع التالي بعد 6 شهور.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ الشروط والموانع ============ -->
+<section class="bb-section">
+  <div class="bb-container">
+    <div class="bb-grid grid-2">
+      <div id="conditions">
+        <span class="bb-kicker">شروط التبرع</span><h2 class="bb-title mt-2 mb-4">من يستطيع <span class="red">التبرع؟</span></h2>
+        <div class="info-box"><b>العمر</b><p>من 18 إلى 60 عامًا (بحسب تقرير اللجنة الطبية المختصة).</p></div>
+        <div class="info-box"><b>الوزن</b><p>ألا يقل وزن المتبرع عن 50 كجم.</p></div>
+        <div class="info-box"><b>الحالة الصحية</b><p>أن يكون المتبرع بصحة جيدة، غير مصاب بأمراض معدية أو مزمنة مؤثرة.</p></div>
+        <div class="info-box"><b>الموعد</b><p>ألا تكون قد تبرّعت خلال آخر 6 شهور (180 يومًا) وفق تعليمات وزارة الصحة.</p></div>
+        <div class="info-box"><b>المستندات</b><p>بطاقة رقم قومي سارية وبيانات اتصال صحيحة.</p></div>
+      </div>
+      <div id="blockers">
+        <span class="bb-kicker">موانع التبرع</span><h2 class="bb-title mt-2 mb-4">متى <span class="red">يُؤجَّل التبرع؟</span></h2>
+        <div class="info-box"><b>الأنيميا ونقص الحديد</b><p>يُؤجل التبرع حتى عودة مستوى الهيموجلوبين إلى الطبيعي.</p></div>
+        <div class="info-box"><b>الأمراض المعدية</b><p>مثل التهاب الكبد الفيروسي، الإيدز، الزهري، أو أي عدوى نشطة.</p></div>
+        <div class="info-box"><b>الحمل والرضاعة</b><p>يُؤجل التبرع أثناء الحمل وخلال فترة الرضاعة.</p></div>
+        <div class="info-box"><b>العمليات والجرعات</b><p>بعد عملية جراحية أو وشم أو إبرة وخز حديثة، يُحدد موعد التأجيل طبيًا.</p></div>
+        <div class="info-box"><b>أدوية معينة</b><p>بعض أدوية الضغط والقلب ومضادات التخثر تمنع التبرع مؤقتًا؛ استشر الطبيب.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ الأسئلة الشائعة ============ -->
+<section class="bb-section" id="faq" style="background:var(--bb-bg-2);border-block:1px solid var(--bb-border)">
+  <div class="bb-container" style="max-width:900px">
+    <div class="text-center mb-5"><span class="bb-kicker">أسئلة حول التبرع</span><h2 class="bb-title mt-2">إجابات <span class="red">واضحة</span></h2></div>
+    <div class="accordion" id="faqAcc">
+      <div class="accordion-item"><h2 class="accordion-header"><button class="accordion-button collapsed" data-bs-toggle="collapse" data-bs-target="#q1">كم مرة أستطيع التبرع؟</button></h2><div id="q1" class="accordion-collapse collapse" data-bs-parent="#faqAcc"><div class="accordion-body">بحسب تعليمات وزارة الصحة، يجب أن يمر 6 أشهر (180 يومًا) على الأقل بين تبرع وآخر. النظام يمنع التسجيل تلقائيًا قبل انتهاء هذه المدة.</div></div></div>
+      <div class="accordion-item"><h2 class="accordion-header"><button class="accordion-button collapsed" data-bs-toggle="collapse" data-bs-target="#q2">هل التبرع مؤلم أو خطير؟</button></h2><div id="q2" class="accordion-collapse collapse" data-bs-parent="#faqAcc"><div class="accordion-body">التبرع إجراء آمن وسريع تحت إشراف طبي، ويستغرق دقائق قليلة، وتُستخدم أدوات معقمة للاستخدام مرة واحدة.</div></div></div>
+      <div class="accordion-item"><h2 class="accordion-header"><button class="accordion-button collapsed" data-bs-toggle="collapse" data-bs-target="#q3">كيف أعرف فصيلة دمي؟</button></h2><div id="q3" class="accordion-collapse collapse" data-bs-parent="#faqAcc"><div class="accordion-body">يمكنك معرفة فصيلتك من تحليل سابق أو بفحص بسيط في أي فرع من فروع البنك أو المستشفى.</div></div></div>
+      <div class="accordion-item"><h2 class="accordion-header"><button class="accordion-button collapsed" data-bs-toggle="collapse" data-bs-target="#q4">هل بياناتي محفوظة بأمان؟</button></h2><div id="q4" class="accordion-collapse collapse" data-bs-parent="#faqAcc"><div class="accordion-body">نعم، تُحفظ البيانات على Firebase Firestore مع قواعد وصول تمنع حقن البيانات الشخصية، ولا تظهر سوى الفصائل المتاحة للبحث العام.</div></div></div>
+      <div class="accordion-item"><h2 class="accordion-header"><button class="accordion-button collapsed" data-bs-toggle="collapse" data-bs-target="#q5">كيف أطلب دمًا لمريض؟</button></h2><div id="q5" class="accordion-collapse collapse" data-bs-parent="#faqAcc"><div class="accordion-body">سجّل الطلب عبر صفحة <a href="recipient.html" class="text-danger fw-bold">طلب نقل دم</a> وسيراجعه الفريق المختص ويتم التواصل معك.</div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ شارك معنا / تواصل ============ -->
+<section class="bb-section" id="contact">
+  <div class="bb-container">
+    <div class="bb-card text-center" style="border-color:var(--bb-red);box-shadow:0 0 50px rgba(255,31,53,.12)">
+      <i class="fa-solid fa-share-nodes fa-3x text-danger mb-3"></i>
+      <h3>شارك معنا <span class="red">الآن</span></h3>
+      <p class="bb-subtitle mx-auto">انشر رابط الموقع، شجّع أسرتك وأصدقاءك على التبرع، أو تواصل معنا للانضمام إلى حملات التوعية في الدقهلية.</p>
+      <div class="d-flex justify-content-center gap-2 flex-wrap mt-3">
+        <a class="bb-btn" id="shareFacebook" href="#" target="_blank" rel="noopener"><i class="fa-brands fa-facebook-f"></i> فيسبوك</a>
+        <a class="bb-btn ghost" id="copyLink"><i class="fa-solid fa-link"></i> نسخ الرابط</a>
+        <a class="bb-btn ghost" href="mailto:?subject=بنك%20الدم%20بمحافظة%20الدقهلية"><i class="fa-solid fa-envelope"></i> بريد إلكتروني</a>
+      </div>
+      <form id="messageForm" class="mt-4 text-start" style="max-width:680px;margin-inline:auto">
+        <div class="bb-grid grid-2">
+          <div class="field"><label>الاسم</label><input class="control" name="name" required></div>
+          <div class="field"><label>البريد الإلكتروني</label><input class="control" type="email" name="email" required></div>
+          <div class="field" style="grid-column:1/-1"><label>الموضوع</label><input class="control" name="subject" required></div>
+          <div class="field" style="grid-column:1/-1"><label>الرسالة</label><textarea class="control" name="body" required></textarea></div>
+        </div>
+        <button class="bb-btn block" type="submit"><i class="fa-solid fa-paper-plane"></i> إرسال الرسالة</button>
+      </form>
+      <div class="mt-4">
+        <span class="d-block"><i class="fa-solid fa-phone text-danger"></i> <span data-contact-phone>01000000000</span></span>
+        <span class="d-block"><i class="fa-solid fa-envelope text-danger"></i> <span data-contact-email>bloodbank.dakahliya@gmail.com</span></span>
+        <span class="d-block"><i class="fa-solid fa-location-dot text-danger"></i> <span data-contact-address>المنصورة - محافظة الدقهلية</span></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="bb-footer">
+  <div class="bb-container">
+    <div class="bb-footer-grid">
+      <div><b>بنك دم الدقهلية</b><p class="mt-2" style="line-height:2"><span data-ministry></span><br>مؤسس التطبيق / <b data-founder>هشام السيد</b></p><span class="bb-logo-mark big"><i class="fa-solid fa-droplet"></i></span></div>
+      <div><h6>روابط سريعة</h6><ul><li><a href="donor.html">تسجيل متبرع</a></li><li><a href="recipient.html">طلب نقل دم</a></li><li><a href="volunteer.html">التطوع</a></li><li><a href="branches.html">الفروع والفصائل</a></li></ul></div>
+      <div><h6>تواصل</h6><ul><li><i class="fa-solid fa-phone text-danger"></i> <span data-contact-phone></span></li><li><i class="fa-solid fa-envelope text-danger"></i> <span data-contact-email></span></li><li><i class="fa-solid fa-location-dot text-danger"></i> <span data-contact-address></span></li></ul></div>
+    </div>
+    <div class="footer-bottom"><span>© <span data-year>2026</span> بنك الدم بمحافظة الدقهلية - جميع الحقوق محفوظة</span><span data-verse-text>وَمَنْ أَحْيَاهَا فَكَأَنَّمَا أَحْيَا النَّاسَ جَمِيعًا</span></div>
+  </div>
+</footer>
+
+<!-- نوافذ تسجيل الدخول / الحساب / البوب اب -->
+<div class="bb-modal" id="loginModal">
+  <div class="bb-modal-box">
+    <button class="bb-modal-close" data-close-modal="loginModal"><i class="fa-solid fa-xmark"></i></button>
+    <h5 class="mb-3"><i class="fa-solid fa-right-to-bracket text-danger"></i> الدخول إلى حسابك</h5>
+    <div id="loginPane">
+      <form id="loginForm">
+        <div class="field"><label>البريد الإلكتروني</label><input class="control" type="email" name="email" required placeholder="name@example.com"></div>
+        <div class="field"><label>كلمة المرور</label><input class="control" type="password" name="password" required minlength="6"></div>
+        <button class="bb-btn block"><i class="fa-solid fa-right-to-bracket"></i> تسجيل الدخول</button>
+      </form>
+      <p class="mt-3 text-center" style="font-size:13px;color:var(--bb-muted)">ليس لديك حساب؟ <a href="#" data-open-register class="text-danger fw-bold">أنشئ حسابًا جديدًا</a></p>
+    </div>
+    <div id="registerPane" style="display:none">
+      <form id="registerForm">
+        <div class="field"><label>الاسم الكامل</label><input class="control" name="name" required></div>
+        <div class="field"><label>البريد الإلكتروني</label><input class="control" type="email" name="email" required></div>
+        <div class="field"><label>نوع الحساب</label><select class="control" name="role"><option value="donor">متبرع</option><option value="recipient">طالب نقل دم</option><option value="volunteer">متطوع</option></select></div>
+        <div class="field"><label>كلمة المرور</label><input class="control" type="password" name="password" required minlength="6"></div>
+        <div class="field"><label>تأكيد كلمة المرور</label><input class="control" type="password" name="confirm" required minlength="6"></div>
+        <button class="bb-btn block"><i class="fa-solid fa-user-plus"></i> إنشاء الحساب</button>
+      </form>
+      <p class="mt-3 text-center" style="font-size:13px">لديك حساب؟ <a href="#" data-open-login class="text-danger fw-bold">دخول</a></p>
+    </div>
+  </div>
+</div>
+
+<div class="bb-modal" id="accountModal">
+  <div class="bb-modal-box">
+    <button class="bb-modal-close" data-close-modal="accountModal"><i class="fa-solid fa-xmark"></i></button>
+    <h5 class="mb-3"><i class="fa-solid fa-circle-user text-danger"></i> حسابي</h5>
+    <p style="color:var(--bb-muted);font-size:14px">من هنا يمكنك متابعة بيانات تبرعاتك وطلباتك.</p>
+    <a href="donor.html" class="bb-btn block mb-2">بيانات المتبرع</a>
+    <button class="bb-btn ghost block" id="logoutBtn">تسجيل الخروج</button>
+  </div>
+</div>
+
+<div class="bb-modal" id="popupModal">
+  <div class="bb-modal-box">
+    <button class="bb-modal-close" data-close-modal="popupModal"><i class="fa-solid fa-xmark"></i></button>
+    <img id="popupImage" src="" alt="" style="width:100%;border-radius:12px;display:none">
+    <h5 class="mt-3" id="popupTitle"></h5>
+    <p style="color:var(--bb-muted);font-size:14px" id="popupBody"></p>
+    <button class="bb-btn block mt-2" id="popupCta">سجّل الآن</button>
+  </div>
+</div>
+
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-storage-compat.js"></script>
+<script src="js/config.js"></script>
+<script src="js/core.js"></script>
+<script src="js/home.js"></script>
+<script>
+document.getElementById('copyLink')?.addEventListener('click', () => {
+  navigator.clipboard.writeText(location.href).then(() => BB.toast('تم نسخ الرابط ✅','ok'));
+});
+document.querySelectorAll('[data-contact-phone]').forEach(e=>e.textContent=BB?.settings?.contact?.phone||e.textContent);
+</script>
+</body>
+</html>

@@ -1,0 +1,96 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    /* ---------------- المساعدات ---------------- */
+    function signedIn() { return request.auth != null; }
+    function isAdmin() {
+      return signedIn() && (request.auth.token.admin == true || request.auth.token.superAdmin == true);
+    }
+    function owner(uid) { return signedIn() && request.auth.uid == uid; }
+    function cooldownDays() {
+      let cfg = get(/databases/$(database)/documents/settings/site);
+      return (cfg.exists && 'cooldownDays' in cfg.data) ? cfg.data.cooldownDays : 180;
+    }
+    function validBlood(t) {
+      return t in ['A+', 'A-', 'B+', 'B-', 'AB+', 'AB-', 'O+', 'O-'];
+    }
+    /* التحقق من فترة 6 شهور: يُقرأ من سجل المتبرع + ما سيكتبه الدفعة نفسها (getAfter)،
+       فيُمنع تسجيل تبرع جديد منفردًا دون تحديث تاريخ المتبرع في نفس العملية الذرية. */
+    function donorCanGive(uid) {
+      let before = get(/databases/$(database)/documents/donors/$(uid));
+      let after = getAfter(/databases/$(database)/documents/donors/$(uid));
+      let last = before.exists && 'lastDonationAt' in before.data ? before.data.lastDonationAt : null;
+      return before.exists
+        && after.exists
+        && (last == null || request.time >= last.toMillis() + duration.value(cooldownDays(), 'd').toMilliseconds())
+        && after.data.lastDonationAt == request.time;
+    }
+
+    /* ---------------- الإعدادات العامة ---------------- */
+    match /settings/{doc} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    /* ---------------- المستخدمون والصلاحيات ---------------- */
+    match /users/{uid} {
+      allow read: if owner(uid) || isAdmin();
+      allow create: if owner(uid) && request.resource.data.uid == uid;
+      allow update: if isAdmin() || (owner(uid) && request.resource.data.role == resource.data.role);
+      allow delete: if isAdmin();
+    }
+
+    /* ---------------- المتبرعون ---------------- */
+    match /donors/{uid} {
+      allow read: if owner(uid) || isAdmin();
+      allow create: if owner(uid)
+        && request.resource.data.uid == uid
+        && (!('lastDonationAt' in request.resource.data) || request.resource.data.lastDonationAt == null);
+      /* لا يمكن للمتبرع تعديل تاريخ آخر تبرع بنفسه - هذا يحدث فقط عبر تسجيل تبرع موثّق */
+      allow update: if isAdmin() || (owner(uid)
+        && request.resource.data.lastDonationAt == resource.data.lastDonationAt);
+      allow delete: if isAdmin();
+    }
+
+    /* ---------------- طلبات نقل الدم ---------------- */
+    match /requests/{id} {
+      allow read: if isAdmin() || (signedIn() && resource.data.createdBy == request.auth.uid);
+      allow create: if validBlood(request.resource.data.bloodType)
+        && request.resource.data.status == 'pending';
+      allow update, delete: if isAdmin();
+    }
+
+    /* ---------------- التبرعات: قاعدة الـ 6 شهور تُفرض هنا ---------------- */
+    match /donations/{id} {
+      allow read: if isAdmin() || (signedIn() && resource.data.donorId == request.auth.uid);
+      allow create: if isAdmin() || (signedIn() && request.resource.data.donorId == request.auth.uid && donorCanGive(request.auth.uid));
+      allow update, delete: if isAdmin();
+    }
+
+    /* ---------------- الفروع والمخزون ---------------- */
+    match /branches/{id} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    /* ---------------- الرسائل والإشعارات ---------------- */
+    match /messages/{id} {
+      allow create: if true;
+      allow read, update, delete: if isAdmin();
+    }
+    match /notifications/{id} {
+      allow read: if signedIn();
+      allow write: if isAdmin();
+    }
+    match /volunteers/{id} {
+      allow create: if true;
+      allow read: if isAdmin() || (signedIn() && resource.data.uid == request.auth.uid);
+      allow update, delete: if isAdmin();
+    }
+
+    /* ---------------- التقارير والسجلات ---------------- */
+    match /auditLogs/{id} { allow read, write: if isAdmin(); }
+    match /reports/{id} { allow read, write: if isAdmin(); }
+  }
+}
