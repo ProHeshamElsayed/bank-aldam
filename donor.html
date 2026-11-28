@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="ar" dir="rtl" class="dark">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>تسجيل متبرع | بنك دم الدقهلية</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.rtl.min.css" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+<link href="css/style.css" rel="stylesheet">
+<link rel="manifest" href="manifest.json"><meta name="theme-color" content="#ff1f35"></head>
+<body>
+<div class="bb-topbar"><div class="bb-container"><span><i class="fa-solid fa-landmark"></i> <span data-ministry></span></span><span><i class="fa-solid fa-user-tie"></i> مؤسس التطبيق / <b data-founder>هشام السيد</b></span></div></div>
+<nav class="bb-nav"><div class="bb-container">
+  <a class="bb-logo" href="index.html"><span class="bb-logo-mark"><i class="fa-solid fa-droplet"></i></span><span>بنك دم الدقهلية<small>Blood Bank of Dakahlia</small></span></a>
+  <div class="bb-menu">
+    <a href="index.html"><i class="fa-solid fa-house"></i> الرئيسية</a>
+    <a href="donor.html" class="active"><i class="fa-solid fa-hand-holding-droplet"></i> تسجيل متبرع</a>
+    <a href="recipient.html"><i class="fa-solid fa-bed-pulse"></i> طلب نقل دم</a>
+    <a href="volunteer.html"><i class="fa-solid fa-hands-holding"></i> تطوع</a>
+    <a href="branches.html"><i class="fa-solid fa-hospital"></i> الفروع والفصائل</a>
+  </div>
+  <div class="bb-nav-actions">
+    <button class="icon-btn" data-theme-toggle title="الثيم"><i class="fa-solid fa-moon" data-theme-icon></i></button>
+    <button class="bb-btn sm" data-auth-btn><i class="fa-regular fa-circle-user"></i> تسجيل الدخول</button>
+    <button class="icon-btn menu-toggle"><i class="fa-solid fa-bars"></i></button>
+  </div>
+</div></nav>
+
+<section class="bb-section-sm" style="background:var(--bb-bg-2);border-bottom:1px solid var(--bb-border)">
+  <div class="bb-container">
+    <span class="bb-kicker">انضم إلينا</span>
+    <h1 class="bb-title mt-2 mb-1">تسجيل <span class="red">متبرع</span></h1>
+    <p class="bb-subtitle mb-0">بياناتك تُستخدم فقط للتواصل عند الحاجة إلى فصيلة دمك، ولا تظهر للعامة.</p>
+  </div>
+</section>
+
+<section class="bb-section">
+  <div class="bb-container form-shell">
+    <div class="form-card" id="formCard">
+      <div class="cooldown-note" id="cooldownInfo" style="display:none"></div>
+      <form id="donorForm" novalidate>
+        <div class="form-section-title"><i class="fa-solid fa-user"></i> البيانات الشخصية</div>
+        <div class="bb-grid grid-2">
+          <div class="field"><label>الاسم الكامل <span class="req">*</span></label><input class="control" name="fullName" required placeholder="الاسم كما في البطاقة"></div>
+          <div class="field"><label>رقم البطاقة / الرقم القومي <span class="req">*</span></label><input class="control" name="nationalId" required inputmode="numeric" maxlength="14" pattern="[0-9]{14}" placeholder="14 رقمًا"></div>
+          <div class="field"><label>تاريخ الميلاد <span class="req">*</span></label><input class="control" type="date" name="birthDate" required></div>
+          <div class="field"><label>النوع <span class="req">*</span></label><select class="control" name="gender" required><option value="">اختر</option><option>ذكر</option><option>أنثى</option></select></div>
+          <div class="field"><label>المحافظة <span class="req">*</span></label><select class="control" name="governorate" required><option>الدقهلية</option></select></div>
+          <div class="field"><label>المدينة / المركز <span class="req">*</span></label><input class="control" name="city" required placeholder="مثال: المنصورة"></div>
+          <div class="field" style="grid-column:1/-1"><label>العنوان بالتفصيل</label><input class="control" name="address" placeholder="الشارع - المنطقة - أقرب معلم"></div>
+          <div class="field"><label>رقم الهاتف <span class="req">*</span></label><input class="control" name="phone" required inputmode="tel" placeholder="01xxxxxxxxx"></div>
+          <div class="field"><label>رقم واتساب</label><input class="control" name="whatsapp" inputmode="tel" placeholder="01xxxxxxxxx"></div>
+        </div>
+
+        <div class="form-section-title mt-3"><i class="fa-solid fa-droplet"></i> بيانات التبرع</div>
+        <div class="bb-grid grid-2">
+          <div class="field"><label>فصيلة الدم <span class="req">*</span></label><select class="control" name="bloodType" required><option value="">اختر الفصيلة</option><option>A+</option><option>A-</option><option>B+</option><option>B-</option><option>AB+</option><option>AB-</option><option>O+</option><option>O-</option></select></div>
+          <div class="field"><label>الوزن (كجم) <span class="req">*</span></label><input class="control" type="number" name="weight" min="50" max="200" required placeholder="ألا يقل عن 50"></div>
+          <div class="field" style="grid-column:1/-1"><label>هل تعاني من أمراض مزمنة؟</label><input class="control" name="chronic" placeholder="اكتب لا، أو اذكر المرض"></div>
+          <div class="field" style="grid-column:1/-1">
+            <label class="checkline"><input type="checkbox" name="available" checked> أُفضّل أن يتم التواصل معي عند الحاجة (متاح للتبرع).</label>
+            <span class="hint">يمكنك إيقاف ذلك لاحقًا من حسابك أو عبر التواصل معنا.</span>
+          </div>
+        </div>
+
+        <div class="form-section-title mt-3"><i class="fa-solid fa-shield-heart"></i> الإقرار والموافقة</div>
+        <div class="field"><label class="checkline"><input type="checkbox" name="healthAgree" required> أقر بأنني بصحة جيدة ولا أوجد لدي موانع طبية للتبرع، وأخضع للفحص الطبي بالفرع.</label></div>
+        <div class="field"><label class="checkline"><input type="checkbox" name="agree" required> أوافق على <a href="#conditions" class="text-danger">شروط التبرع</a> وأقر بصحة بياناتي، وأُبلَغ أن الحد الأدنى بين تبرعين هو <b>6 شهور (180 يومًا)</b> وفق تعليمات وزارة الصحة.</label></div>
+        <button class="bb-btn block mt-3" type="submit"><i class="fa-solid fa-hand-holding-droplet"></i> إتمام التسجيل</button>
+      </form>
+    </div>
+    <div class="form-card text-center" id="successCard" style="display:none"></div>
+  </div>
+</section>
+
+<footer class="bb-footer"><div class="bb-container"><div class="footer-bottom"><span>© <span data-year>2026</span> بنك دم الدقهلية</span><span data-verse-text></span></div></div></footer>
+
+<div class="bb-modal" id="loginModal"><div class="bb-modal-box"><button class="bb-modal-close" data-close-modal="loginModal"><i class="fa-solid fa-xmark"></i></button>
+  <h5 class="mb-3"><i class="fa-solid fa-right-to-bracket text-danger"></i> الدخول إلى حسابك</h5>
+  <div id="loginPane"><form id="loginForm"><div class="field"><label>البريد الإلكتروني</label><input class="control" type="email" name="email" required></div><div class="field"><label>كلمة المرور</label><input class="control" type="password" name="password" required minlength="6"></div><button class="bb-btn block">دخول</button></form>
+  <p class="mt-3 text-center" style="font-size:13px">ليس لديك حساب؟ <a href="#" data-open-register class="text-danger fw-bold">أنشئ حسابًا</a></p></div>
+  <div id="registerPane" style="display:none"><form id="registerForm"><div class="field"><label>الاسم</label><input class="control" name="name" required></div><div class="field"><label>البريد</label><input class="control" type="email" name="email" required></div><div class="field"><label>كلمة المرور</label><input class="control" type="password" name="password" required minlength="6"></div><div class="field"><label>التأكيد</label><input class="control" type="password" name="confirm" required minlength="6"></div><input type="hidden" name="role" value="donor"><button class="bb-btn block">إنشاء الحساب</button></form>
+  <p class="mt-3 text-center" style="font-size:13px">لديك حساب؟ <a href="#" data-open-login class="text-danger fw-bold">دخول</a></p></div>
+</div></div>
+<div class="bb-modal" id="accountModal"><div class="bb-modal-box"><button class="bb-modal-close" data-close-modal="accountModal"><i class="fa-solid fa-xmark"></i></button><h5 class="mb-3">حسابي</h5><a href="donor.html" class="bb-btn block mb-2">بيانات المتبرع</a><button class="bb-btn ghost block" id="logoutBtn">تسجيل الخروج</button></div></div>
+<div class="bb-modal" id="popupModal"><div class="bb-modal-box"><button class="bb-modal-close" data-close-modal="popupModal"><i class="fa-solid fa-xmark"></i></button><img id="popupImage" style="display:none;width:100%;border-radius:12px" alt=""><h5 class="mt-3" id="popupTitle"></h5><p id="popupBody" style="color:var(--bb-muted);font-size:14px"></p><button class="bb-btn block" id="popupCta">سجّل الآن</button></div></div>
+
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-storage-compat.js"></script>
+<script src="js/config.js"></script><script src="js/core.js"></script><script src="js/forms.js"></script>
+</body></html>

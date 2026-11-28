@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="ar" dir="rtl" class="dark">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>الفروع وفصائل الدم المتاحة | بنك دم الدقهلية</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.rtl.min.css" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+<link href="css/style.css" rel="stylesheet">
+<link rel="manifest" href="manifest.json"><meta name="theme-color" content="#ff1f35"></head>
+<body>
+<div class="bb-topbar"><div class="bb-container"><span><i class="fa-solid fa-landmark"></i> <span data-ministry></span></span><span><i class="fa-solid fa-user-tie"></i> مؤسس التطبيق / <b data-founder>هشام السيد</b></span></div></div>
+<nav class="bb-nav"><div class="bb-container">
+  <a class="bb-logo" href="index.html"><span class="bb-logo-mark"><i class="fa-solid fa-droplet"></i></span><span>بنك دم الدقهلية<small>Blood Bank of Dakahlia</small></span></a>
+  <div class="bb-menu">
+    <a href="index.html"><i class="fa-solid fa-house"></i> الرئيسية</a>
+    <a href="donor.html"><i class="fa-solid fa-hand-holding-droplet"></i> تسجيل متبرع</a>
+    <a href="recipient.html"><i class="fa-solid fa-bed-pulse"></i> طلب نقل دم</a>
+    <a href="volunteer.html"><i class="fa-solid fa-hands-holding"></i> تطوع</a>
+    <a href="branches.html" class="active"><i class="fa-solid fa-hospital"></i> الفروع والفصائل</a>
+  </div>
+  <div class="bb-nav-actions">
+    <button class="icon-btn" data-theme-toggle title="الثيم"><i class="fa-solid fa-moon" data-theme-icon></i></button>
+    <button class="bb-btn sm" data-auth-btn><i class="fa-regular fa-circle-user"></i> تسجيل الدخول</button>
+    <button class="icon-btn menu-toggle"><i class="fa-solid fa-bars"></i></button>
+  </div>
+</div></nav>
+
+<section class="bb-section-sm" style="background:var(--bb-bg-2);border-bottom:1px solid var(--bb-border)">
+  <div class="bb-container"><span class="bb-kicker">خدمة البحث</span><h1 class="bb-title mt-2 mb-1">الفروع <span class="red">وفصائل الدم</span> المتاحة</h1>
+  <p class="bb-subtitle mb-0">ابحث باسم الفرع أو المدينة أو اختر فصيلة الدم التي تحتاجها لعرض الفروع التي تتوفر بها.</p></div>
+</section>
+
+<section class="bb-section">
+  <div class="bb-container">
+    <div class="dash-toolbar">
+      <input class="control" id="branchSearch" placeholder="ابحث باسم الفرع أو المدينة...">
+      <select class="control" id="branchCity"><option value="">كل المدن</option></select>
+      <select class="control" id="branchType"><option value="">كل الفصائل</option><option>A+</option><option>A-</option><option>B+</option><option>B-</option><option>AB+</option><option>AB-</option><option>O+</option><option>O-</option></select>
+      <span class="pill">عدد الفروع: <b id="branchCount">—</b></span>
+    </div>
+    <p class="hint mt-3" data-branches-note>الأسماء والعناوين مجمّعة من دليل المستشفيات الحكومية بالدقهلية، وأرقام الهواتف والمخزون توضيحية؛ يُرجى التأكد من مديرية الشئون الصحية قبل التوجه.</p>
+    <div class="bb-grid grid-3" id="branchGrid"><div class="empty"><i class="fa-solid fa-spinner"></i> جارٍ التحميل...</div></div>
+  </div>
+</section>
+
+<footer class="bb-footer"><div class="bb-container"><div class="footer-bottom"><span>© <span data-year>2026</span> بنك دم الدقهلية</span><span data-verse-text></span></div></div></footer>
+<div class="bb-modal" id="loginModal"><div class="bb-modal-box"><button class="bb-modal-close" data-close-modal="loginModal"><i class="fa-solid fa-xmark"></i></button><h5 class="mb-3">الدخول إلى حسابك</h5>
+  <div id="loginPane"><form id="loginForm"><div class="field"><label>البريد</label><input class="control" type="email" name="email" required></div><div class="field"><label>كلمة المرور</label><input class="control" type="password" name="password" required minlength="6"></div><button class="bb-btn block">دخول</button></form><p class="mt-3 text-center"><a href="#" data-open-register class="text-danger">إنشاء حساب</a></p></div>
+  <div id="registerPane" style="display:none"><form id="registerForm"><div class="field"><label>الاسم</label><input class="control" name="name" required></div><div class="field"><label>البريد</label><input class="control" type="email" name="email" required></div><div class="field"><label>كلمة المرور</label><input class="control" type="password" name="password" required minlength="6"></div><div class="field"><label>التأكيد</label><input class="control" type="password" name="confirm" required minlength="6"></div><input type="hidden" name="role" value="donor"><button class="bb-btn block">إنشاء الحساب</button></form><p class="mt-3 text-center"><a href="#" data-open-login class="text-danger">دخول</a></p></div>
+</div></div>
+<div class="bb-modal" id="accountModal"><div class="bb-modal-box"><button class="bb-modal-close" data-close-modal="accountModal"><i class="fa-solid fa-xmark"></i></button><h5 class="mb-3">حسابي</h5><button class="bb-btn ghost block" id="logoutBtn">تسجيل الخروج</button></div></div>
+<div class="bb-modal" id="popupModal"><div class="bb-modal-box"><button class="bb-modal-close" data-close-modal="popupModal"><i class="fa-solid fa-xmark"></i></button><img id="popupImage" style="display:none;width:100%;border-radius:12px" alt=""><h5 class="mt-3" id="popupTitle"></h5><p id="popupBody" style="color:var(--bb-muted);font-size:14px"></p><button class="bb-btn block" id="popupCta">سجّل الآن</button></div></div>
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-storage-compat.js"></script>
+<script src="js/config.js"></script><script src="js/core.js"></script><script src="js/branches.js"></script>
+</body></html>

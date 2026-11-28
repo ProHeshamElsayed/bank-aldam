@@ -1,0 +1,12 @@
+{
+  "name": "بنك الدم - محافظة الدقهلية",
+  "short_name": "بنك دم الدقهلية",
+  "description": "تسجيل متبرعين وطلبات نقل دم والبحث عن فصائل الدم المتاحة بالفروع",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#07080a",
+  "theme_color": "#ff1f35",
+  "icons": []
+}
